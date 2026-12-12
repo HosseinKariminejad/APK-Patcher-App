@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "game_name": "EXAMPLE PLACEHOLDER - replace with rules for your own build",
+  "package": "com.example.placeholder",
+  "modules": {
+    "infinite_money": {
+      "notes": "Placeholder. Derive real patterns from your own decompiled Smali.",
+      "smali": [
+        {
+          "description": "Placeholder currency clamp",
+          "file": "smali*/com/example/placeholder/Wallet.smali",
+          "pattern": "(\\.method public subtractCoins\\(I\\)V[\\s\\S]*?)sub-int",
+          "replace": "\\1const/4 v0, 0x0",
+          "expected_matches": 1
+        }
+      ]
+    },
+    "infinite_speed": {
+      "notes": "Placeholder binary rule. The expected bytes are deliberately wrong, so the rule is rejected.",
+      "binary_offset_profile": [
+        {
+          "description": "Placeholder speed constant",
+          "file": "lib/arm64-v8a/libgame.so",
+          "offset": "0x0",
+          "expect_hex": "DEADBEEF",
+          "replace_hex": "00000000"
+        }
+      ]
+    }
+  }
+}
